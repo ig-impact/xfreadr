@@ -1,0 +1,54 @@
+repos:
+  - repo: https://github.com/lorenzwalthert/precommit
+    rev: v0.4.3.9034
+    hooks:
+      # Formatting and code quality
+      - id: style-files
+        args: [--style_pkg=styler, --style_fun=tidyverse_style]
+      - id: lintr
+      - id: parsable-R
+      - id: no-browser-statement
+      - id: no-debug-statement
+
+      # Package hygiene
+      - id: roxygenize
+        # Regenerate with precommit::snippet_generate("additional-deps-roxygenize")
+        # whenever Imports/Depends change in DESCRIPTION.
+        additional_dependencies:
+        - cli
+        - readxl
+      - id: use-tidy-description
+      - id: deps-in-desc
+        args: [--allow_private_imports]
+      - id: readme-rmd-rendered
+      - id: spell-check
+        exclude: >
+          (?x)^(
+          .*\.[rR]|.*\.feather|.*\.jpeg|.*\.pdf|.*\.png|.*\.py|
+          .*\.RData|.*\.rds|.*\.Rds|.*\.Rproj|.*\.sh|
+          (.*/|)\.gitignore|(.*/|)\.Rbuildignore|(.*/|)\.Rprofile|
+          (.*/|)\.pre-commit-.*|\.github/.*|NAMESPACE|
+          renv/.*|renv\.lock|inst/WORDLIST
+          )$
+
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-added-large-files
+        args: [--maxkb=200]
+      - id: end-of-file-fixer
+        exclude: '(\.Rd$|^renv/)'
+      - id: trailing-whitespace
+        exclude: '^renv/'
+      - id: check-yaml
+      - id: check-merge-conflict
+      - id: file-contents-sorter
+        files: '^\.Rbuildignore$'
+
+  - repo: local
+    hooks:
+      - id: forbid-to-commit
+        name: Don't commit common R artifacts
+        entry: Cannot commit .Rhistory, .RData, .Rds or .rds.
+        language: fail
+        files: '\.(Rhistory|RData|Rds|rds)$'
