@@ -12,4 +12,6 @@ readxl
 Roxygen
 roxygen
 RoxygenNote
+testthat
+usethis
 xfreadr

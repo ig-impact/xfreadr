@@ -1,11 +1,19 @@
 repos:
+  - repo: https://github.com/posit-dev/air-pre-commit
+    # Air version
+    rev: 0.8.2
+    hooks:
+      # Run the formatter
+      - id: air-format
+
+  -   repo: https://github.com/etiennebacher/jarl-pre-commit
+      rev: 0.4.0
+      hooks:
+        - id: jarl-check
+
   - repo: https://github.com/lorenzwalthert/precommit
     rev: v0.4.3.9034
     hooks:
-      # Formatting and code quality
-      - id: style-files
-        args: [--style_pkg=styler, --style_fun=tidyverse_style]
-      - id: lintr
       - id: parsable-R
       - id: no-browser-statement
       - id: no-debug-statement
@@ -28,7 +36,7 @@ repos:
           .*\.RData|.*\.rds|.*\.Rds|.*\.Rproj|.*\.sh|
           (.*/|)\.gitignore|(.*/|)\.Rbuildignore|(.*/|)\.Rprofile|
           (.*/|)\.pre-commit-.*|\.github/.*|NAMESPACE|
-          renv/.*|renv\.lock|inst/WORDLIST
+          renv/.*|renv\.lock|inst/WORDLIST|.*\.xlsx
           )$
 
   - repo: https://github.com/pre-commit/pre-commit-hooks
