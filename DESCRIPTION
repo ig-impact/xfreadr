@@ -2,7 +2,7 @@ Package: xfreadr
 Title: What the Package Does (One Line, Title Case)
 Version: 0.0.0.9000
 Authors@R:
-    person("Iyed", "GHEDAMSI", , "iyed.ghedamsi@impact-initiatives.org", role = "ctb")
+    person("Iyed", "GHEDAMSI", , "iyed.ghedamsi@impact-initiatives.org", role = c("aut", "cre"))
 Description: What the package does (one paragraph).
 License: `use_mit_license()`, `use_gpl3_license()` or friends to pick a
     license
@@ -10,8 +10,10 @@ Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
 Imports:
     cli,
-    readxl
-Config/roxygen2/version: 8.1.1
+    fs,
+    readxl,
+    rlang
+Config/roxygen2/version: 8.1.2
 Suggests:
     testthat (>= 3.0.0),
     usethis

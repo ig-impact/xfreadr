@@ -2,6 +2,7 @@ aut
 cli
 cre
 ctb
+fs
 ghedamsi
 GHEDAMSI
 gpl
@@ -9,9 +10,11 @@ iyed
 Iyed
 mit
 readxl
+rlang
 Roxygen
 roxygen
 RoxygenNote
 testthat
 usethis
 xfreadr
+xlsform
