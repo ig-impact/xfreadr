@@ -1,15 +1,16 @@
 repos:
   - repo: https://github.com/posit-dev/air-pre-commit
     # Air version
-    rev: 0.8.2
+    rev: 0.13.0
     hooks:
       # Run the formatter
       - id: air-format
 
   -   repo: https://github.com/etiennebacher/jarl-pre-commit
-      rev: 0.4.0
+      rev: 1.0.0
       hooks:
         - id: jarl-check
+          exclude: '^renv/'
 
   - repo: https://github.com/lorenzwalthert/precommit
     rev: v0.4.3.9034
